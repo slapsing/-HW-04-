@@ -1,0 +1,38 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <title> doge </title>
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" href="{% static 'dog-breed-svgrepo-com.svg' %}" type="image/svg+xml" sizes="any">
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}"/>
+</head>
+<body>
+<main class="app">
+    <h1 class="app__title">Галерея собачек 🐶</h1>
+
+    <header class="app-header" id="appHeader">
+        <form class="controls controls--compact" id="form">
+            <div class="controls__field">
+                <label class="controls__label" for="count">Сколько фото за раз</label>
+                <input class="controls__input" id="count" name="count" type="number" min="5" max="50" value="12"
+                       required/>
+            </div>
+
+            <div class="controls__button-group">
+                <button type="button" class="button button--ghost" id="btn-clear">Очистить</button>
+                <button type="button" class="button button--primary" id="btn-more">Загрузить ещё</button>
+            </div>
+
+            <div class="status" id="status" aria-live="polite"></div>
+        </form>
+    </header>
+
+    <section class="gallery" id="gallery" aria-live="polite"></section>
+</main>
+
+<script src="{% static 'js/index.js' %}" defer></script>
+</body>
+</html>
